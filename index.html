@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var makeFetchMutable = function (obj, sourceDesc) {
+          if (!obj || !sourceDesc || typeof sourceDesc.get !== 'function' || sourceDesc.set) return;
+          var origGet = sourceDesc.get;
+          var customFetch = null;
+          Object.defineProperty(obj, 'fetch', {
+            configurable: true,
+            enumerable: Boolean(sourceDesc.enumerable),
+            get: function () {
+              return customFetch || origGet.call(this);
+            },
+            set: function (fn) {
+              if (typeof fn === 'function') customFetch = fn;
+            },
+          });
+        };
+        try {
+          var ownDesc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          var proto = Object.getPrototypeOf(window);
+          var protoDesc = proto ? Object.getOwnPropertyDescriptor(proto, 'fetch') : null;
+          if (!ownDesc && protoDesc && protoDesc.configurable && typeof protoDesc.get === 'function' && !protoDesc.set) {
+            try {
+              makeFetchMutable(proto, protoDesc);
+            } catch (_) {}
+          }
+          var refreshedOwn = Object.getOwnPropertyDescriptor(window, 'fetch');
+          var refreshedProto = proto ? Object.getOwnPropertyDescriptor(proto, 'fetch') : null;
+          var targetDesc = refreshedOwn || refreshedProto;
+          if (targetDesc && typeof targetDesc.get === 'function' && !targetDesc.set) {
+            if (!refreshedOwn && Object.isExtensible(window)) {
+              makeFetchMutable(window, targetDesc);
+            } else if (refreshedOwn && refreshedOwn.configurable) {
+              makeFetchMutable(window, refreshedOwn);
+            }
+          }
+        } catch (_) {}
+        var isExtensionFetchErr = function (msg, source) {
+          var m = typeof msg === 'string' ? msg : '';
+          var s = typeof source === 'string' ? source : '';
+          return (
+            s.indexOf('chrome-extension://') === 0 ||
+            s.indexOf('moz-extension://') === 0 ||
+            m.indexOf('Cannot set property fetch of #<Window>') !== -1
+          );
+        };
+        window.addEventListener(
+          'error',
+          function (ev) {
+            if (ev && isExtensionFetchErr(ev.message, ev.filename)) {
+              ev.preventDefault();
+              if (typeof ev.stopImmediatePropagation === 'function') ev.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'unhandledrejection',
+          function (ev) {
+            var reason = ev && ev.reason;
+            var stack = reason && typeof reason.stack === 'string' ? reason.stack : '';
+            var msg = reason && typeof reason.message === 'string' ? reason.message : '';
+            if (stack.indexOf('chrome-extension://') !== -1 || isExtensionFetchErr(msg, stack)) {
+              ev.preventDefault();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <title>SWAPNO KUTHEIR | স্বপ্নকুঠির — Global AI-Powered Luxury Commerce | swapsnokutheir.com</title>
+    <meta
+      name="description"
+      content="Swapno Kutheir (স্বপ্নকুঠির · swapsnokutheir.com) — আপনার স্টাইল, আপনার পরিচয়। International luxury apparel, footwear, accessories & lifestyle marketplace with LIZA AI Concierge."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SWAPNO KUTHEIR | স্বপ্নকুঠির" />
+    <meta property="og:title" content="SWAPNO KUTHEIR | স্বপ্নকুঠির — International Luxury & Export Commerce" />
+    <meta
+      property="og:description"
+      content="স্বপ্নকুঠির (Swapno Kutheir · swapsnokutheir.com) — প্রিমিয়াম ফ্যাশন, AI LIZA কনসিয়ার্জ এবং সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।"
+    />
+    <meta property="og:url" content="https://swapsnokutheir.com" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://swapsnokutheir.com" />
+    <meta name="theme-color" content="#0A0B0D" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" id="sk-base-schema">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "স্বপ্ন কুঠির (Swapno Kutheir)",
+            "url": "https://swapsnokutheir.com",
+            "email": "info@swapsnokutheir.com",
+            "telephone": "+8809658182256",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Faridpur New Market, Faridpur Sadar Upazila",
+              "addressLocality": "Faridpur",
+              "addressRegion": "Dhaka Division",
+              "addressCountry": "BD"
+            },
+            "sameAs": [
+              "https://facebook.com/swapsnokutheir",
+              "https://instagram.com/swapsnokutheir.atelier",
+              "https://wa.me/8801994717672",
+              "https://linkedin.com/company/swapsnokutheir"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "SWAPNO KUTHEIR | স্বপ্নকুঠির",
+            "url": "https://swapsnokutheir.com",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://swapsnokutheir.com/shop?search={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#0A0B0D] text-[#F5F0E7] antialiased selection:bg-[#D6C19A]/30 selection:text-[#F5F0E7]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script
+      id="astra-studio-widget"
+      src="https://ais-pre-bawb4iqbaru7xa3eu5mvjh-375451089741.asia-northeast1.run.app/api/external/swapnokuti/widget.js"
+      data-project="swapnokuti.com"
+      async
+    ></script>
+    <script>
+      (function () {
+        var scriptEl = document.getElementById('astra-studio-widget');
+        if (!scriptEl) return;
+        var update = function (status, errorReason) {
+          var detail = {
+            status: status,
+            src: scriptEl.getAttribute('src') || '',
+            project: scriptEl.getAttribute('data-project') || 'swapnokuti.com',
+            updatedAt: new Date().toISOString(),
+            errorReason: errorReason,
+          };
+          window.__astraWidgetTelemetry = detail;
+          window.dispatchEvent(new CustomEvent('astra-widget-status-change', { detail: detail }));
+        };
+        update('loading');
+        scriptEl.addEventListener('load', function () {
+          update('loaded');
+        });
+        scriptEl.addEventListener('error', function () {
+          update('error', 'Cross-origin script unreachable or gated by AI Studio session cookie');
+        });
+      })();
+    </script>
+  </body>
+</html>
